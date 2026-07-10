@@ -1,5 +1,17 @@
 # codebase-memory-mcp
 
+
+---
+
+> [!NOTE]
+> **🌌 Integración Megacore (Megasoft)**
+> Este repositorio forma parte del ecosistema local de Megasoft y está configurado bajo los estándares de **Megacore**:
+> - 🛡️ **`no-mistakes`**: Calidad y pruebas automatizadas pre-push definidas en [.no-mistakes.yaml](file://./.no-mistakes.yaml).
+> - 🧠 **`codebase-memory-mcp`**: Estructurado para indexación y consulta rápida mediante el Grafo de Conocimiento del Copilot.
+
+---
+
+
 [![GitHub Release](https://img.shields.io/github/v/release/DeusData/codebase-memory-mcp?style=flat&color=blue)](https://github.com/DeusData/codebase-memory-mcp/releases/latest)
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![CI](https://img.shields.io/github/actions/workflow/status/DeusData/codebase-memory-mcp/dry-run.yml?label=CI)](https://github.com/DeusData/codebase-memory-mcp/actions/workflows/dry-run.yml)
