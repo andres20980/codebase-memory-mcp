@@ -1,129 +1,143 @@
-# 🌌 Megacore
+# 🧠 codebase-memory-mcp
 
-> El estándar central de gobernanza, documentación, calidad de código y base de conocimiento común para todos los repositorios de Megasoft.
+`codebase-memory-mcp` es un servidor de alto rendimiento escrito en **C** que implementa el **Model Context Protocol (MCP)** para proporcionar un sistema de memoria semántica, indexación y consulta de grafos de dependencias de código fuente. 
 
-**Megacore** define los cimientos comunes y las herramientas transversales aplicadas a todos los proyectos de desarrollo en este entorno para asegurar que la interacción con agentes de Inteligencia Artificial (IA) y el flujo de desarrollo sigan estándares uniformes, limpios y eficientes.
-
-## 🛠️ Los 6 Pilares de Megacore y su Ecosistema (2026)
-
-El stack de **Megacore** se compone de seis pilares metodológicos, potenciados por utilidades clave de alto rendimiento ("Hype 2026") para la terminal y flujos de IA:
-
-```mermaid
-flowchart TD
-    A[Repositorio Megacore] --> B[1. no-mistakes: Git Proxy & Filtro de Slop]
-    A --> C[2. codebase-memory-mcp & Understand-Anything: Base de Conocimiento]
-    A --> D[3. openwiki & OmniRoute: Documentación & FinOps]
-    A --> E[4. open-source: Gobernanza & CRA]
-    A --> F[5. lucide: Iconografía Estandarizada]
-    A --> G[6. mem0: Memoria de Agentes de IA]
-
-    style A fill:#1a1b26,stroke:#7aa2f7,stroke-width:2px,color:#fff
-    style B fill:#24283b,stroke:#f7768e,stroke-width:1px,color:#fff
-    style C fill:#24283b,stroke:#7abc89,stroke-width:1px,color:#fff
-    style D fill:#24283b,stroke:#e0af68,stroke-width:1px,color:#fff
-    style E fill:#24283b,stroke:#bb9af7,stroke-width:1px,color:#fff
-    style F fill:#24283b,stroke:#2ac3de,stroke-width:1px,color:#fff
-    style G fill:#24283b,stroke:#9d7cd8,stroke-width:1px,color:#fff
-```
-
-### 1. 🛡️ `no-mistakes` (Git Proxy & Calidad)
-Evita la inserción de código defectuoso generado por IA ("AI slop") en las ramas principales. Intercepta los pushes (`git push no-mistakes`), levanta un entorno de trabajo aislado (*worktree* desechable) y ejecuta pipelines de validación (tests, linter, compilación) antes de propagar los cambios.
-* **Fichero de configuración:** `.no-mistakes.yaml` en la raíz del proyecto.
-* **Hype Tools de Apoyo:**
-  * **`yazi`:** Utilizado para la navegación asíncrona rápida en terminal por los directorios temporales generados por el proxy.
-  * **`bumblebee`:** Integrado para realizar auditorías automáticas de dependencias y MCPs antes de validar la subida del código.
-
-### 2. 🧠 `codebase-memory-mcp` & `Understand-Anything` (Base de Conocimiento)
-Indexa el código del repositorio en un grafo de conocimiento persistente. Permite a los agentes de IA comprender la arquitectura del proyecto, dependencias y flujos en milisegundos.
-* **Herramienta Visual:** **Understand-Anything** mapea el código por dominios de negocio y genera un cuadro de mando local interactivo en el puerto `3030`.
-* **Fichero de configuración:** `.understand-anything/config.json`
-* **Comando de inicialización:** `/understand` en el agente de IA para compilar el grafo.
-
-### 3. 📖 `openwiki` & `OmniRoute` (Documentación & FinOps)
-Genera, estructura y mantiene la documentación técnica actualizada a partir del propio código fuente y las decisiones de diseño del repositorio de forma autónoma.
-* **FinOps (Optimización):** Integrado con **OmniRoute** (local proxy en `localhost:20128`) para centralizar API keys, compilar llamadas con un 15-95% de ahorro de tokens y aplicar redirección automática de fallos (smart fallback) entre proveedores.
-* **Comando de inicialización:** `openwiki --init` o `openwiki` para chat.
-
-### 4. ⚖️ `open-source` (Gobernanza & Estándar)
-Estructura y genera los elementos de gobernanza y control de seguridad alineados con la directiva europea CRA (Cyber Resilience Act).
-* **Ficheros generados:** `LICENSE` (MIT), `CONTRIBUTING.md`, `SECURITY.md` (Español).
-* **Escaneo automático:** El script `scripts/security_audit.sh` (basado en Perplexity Bumblebee) analiza el supply-chain del repo en busca de paquetes sospechosos en una sola pasada de sólo lectura.
-
-### 5. 🎨 `lucide` (Iconografía Estandarizada)
-Establece a **Lucide Icons** como la biblioteca unificada de iconos vectoriales SVG para todos los frontends del ecosistema. Reemplaza cualquier conjunto personalizado de iconos por una solución ligera, modular, mantenida por la comunidad y compatible con tree-shaking.
-* **Integración rápida (HTML):**
-  ```html
-  <script src="https://unpkg.com/lucide@latest"></script>
-  <i data-lucide="settings"></i>
-  <script>lucide.createIcons();</script>
-  ```
-* **Integración en Frameworks:** Usar paquetes nativos como `lucide-react`, `lucide-vue-next` y `lucide-svelte`.
-
-### 6. 🧠 `mem0` (Memoria Inteligente de Agentes de IA)
-Implementa el estándar de memoria persistente y auto-correctiva a largo plazo para agentes autónomos. Reemplaza la infraestructura de base de datos de `hipocampo` por **Mem0**, que autogestiona la incorporación, actualización y depuración de recuerdos de forma híbrida (Vector + Graph + KV).
-* **Fichero de configuración:** `mem0.yaml` en la raíz del proyecto.
-* **Integración en Python:**
-  ```python
-  from mem0 import Memory
-  memory = Memory.from_config("mem0.yaml")
-  memory.add("El usuario prefiere respuestas en español", user_id="andres")
-  ```
+El proyecto permite a modelos de lenguaje (LLMs) y agentes inteligentes indexar, consultar y comprender bases de código complejas a través de un motor de consultas inspirado en **Cypher**, análisis sintáctico (AST) y una interfaz de visualización en 3D interactiva integrada mediante un servidor web embebido.
 
 ---
 
-## 🚀 Cómo Aplicar Megacore a un Nuevo Repositorio
+## 📋 Descripción General
 
-Para inicializar un repositorio con el estándar **Megacore**, sigue estos pasos:
+A diferencia de las herramientas tradicionales de indexación basadas en scripts pesados, `codebase-memory-mcp` está diseñado bajo una filosofía de sistemas de bajo nivel, priorizando la velocidad, el consumo mínimo de memoria y el determinismo. 
 
-### Paso 1: Configurar la Gobernanza y Seguridad (`open-source`)
-1. Genera los archivos de políticas desde el agente conversacional ejecutando:
-   ```bash
-   /open-source
-   ```
-2. Realiza el primer escaneo de seguridad local para auditar dependencias y extensiones:
-   ```bash
-   ./scripts/security_audit.sh
-   ```
+### Características Principales:
+*   **Servidor MCP Integrado:** Expone capacidades de análisis de código y consulta de grafos directamente a herramientas compatibles con Model Context Protocol (como Claude Desktop, Cursor, etc.).
+*   **Motor de Consultas Cypher:** Implementación ligera de un motor de búsqueda gráfica (`src/cypher/`) para recorrer relaciones entre archivos, funciones, clases y dependencias de la base de código.
+*   **Perfilado Semántico y AST:** Módulos avanzados para extraer perfiles de árboles de sintaxis abstracta (AST) y calcular métricas semánticas estructurales de los archivos del proyecto.
+*   **Servidor Web y Visualización 3D:** Un servidor HTTP nativo embebido que sirve una interfaz web interactiva capaz de renderizar la topología y relaciones del código en un entorno tridimensional (`layout3d`).
+*   **Arquitectura de Memoria Optimizada:** Utiliza un asignador de memoria por zonas (Arena Allocator), memoria virtual personalizada (`vmem`), e interonización de cadenas (*string interning*) para garantizar un rendimiento predecible y evitar la fragmentación de memoria.
 
-### Paso 2: Inicializar el Grafo Visual (`Understand-Anything`)
-1. Instala el plugin en tu agente de IA y genera el grafo:
-   ```bash
-   /understand
-   ```
-2. Lanza el dashboard para explorar visualmente el repositorio:
-   ```bash
-   /understand-dashboard
-   ```
+---
 
-### Paso 3: Configurar la Validación Pre-push (`no-mistakes`)
-1. Copia la configuración base:
-   ```bash
-   cp /home/asanchez/Code/forgejo/repositorios/megacore/.no-mistakes.yaml .
-   ```
-2. Empuja los cambios de forma segura a través del proxy:
-   ```bash
-   git push no-mistakes <rama>
-   ```
+## 🛠️ Tecnologías y Librerías Utilizadas
 
-### Paso 4: Inicializar la Wiki Técnica (`openwiki`)
-Lanza la generación de documentación técnica:
-```bash
-openwiki --init
-```
+El núcleo del sistema está construido desde cero en **C** para garantizar portabilidad y velocidad, apoyándose en las siguientes tecnologías y herramientas:
+
+*   **Lenguaje Base:** C (Estándar moderno C11/C99).
+*   **Entorno de Desarrollo y Sandbox:** [Nix](https://nixos.org/) (mediante `flake.nix` y `flake.lock`) para garantizar un entorno reproducible y aislado.
+*   **Visualización & Frontend:** HTML5, CSS3 y JavaScript moderno interactivo, empaquetado y servido por un servidor web embebido (`src/ui/httpd.c`).
+*   **Compilación y Despliegue:** `Makefile.cbm` para la compilación optimizada del binario de C, y Docker para despliegues contenerizados con Nginx como proxy reverso para la SPA de visualización.
+*   **Calidad de Código y Estilo:** 
+    *   `clang-format` y `clang-tidy` para formateo y análisis estático de C.
+    *   `cppcheck` para la prevención de fugas de memoria y errores de punteros.
+    *   `Biome` para el análisis de los archivos de configuración y JSON.
 
 ---
 
 ## 📁 Estructura del Repositorio
 
-* `README.md` - Este documento de referencia general.
-* `LICENSE` - Licencia MIT aplicable a los recursos del repositorio.
-* `.no-mistakes.yaml` - Configuración base y por defecto del proxy git.
-* `.understand-anything/config.json` - Configuración estándar de visualización de grafo.
-* `scripts/security_audit.sh` - Script de escaneo de seguridad local (Bumblebee).
-* `mem0.yaml` - Configuración estándar de memoria inteligente para agentes.
-* `AGENTS.md` - Contexto, comandos y directivas operativas estandarizadas para agentes de IA de código.
-* `Dockerfile` - Configuración de contenedor Docker de producción multi-etapa.
-* `nginx.conf` - Configuración del servidor web Nginx optimizado para contenido estático.
+La arquitectura del proyecto está modularizada de la siguiente manera:
+
+```bash
+├── .clang-format           # Reglas de estilo para el código C
+├── .clang-tidy             # Reglas de análisis estático para C
+├── .cppcheck               # Configuración de análisis estático con Cppcheck
+├── .gitleaksignore         # Ignorados de análisis de credenciales
+├── .no-mistakes.yaml       # Configuración de políticas de push y pre-commit de Megasoft
+├── AGENTS.md               # Documentación y configuración para agentes autónomos
+├── Dockerfile              # Dockerfile multi-etapa (compilación y servidor de producción)
+├── Makefile.cbm            # Script de construcción optimizado para el binario C
+├── biome.json              # Configuración del linter/formatter Biome
+├── flake.nix / flake.lock  # Configuración del entorno de desarrollo reproducible con Nix
+├── glama.json              # Configuración de integraciones de LLM/Glama
+├── install.sh / install.ps1# Scripts de instalación multiplataforma
+├── mem0.yaml               # Configuración de backend de memoria persistente semántica
+├── nginx.conf              # Configuración del servidor Nginx para producción
+├── server.json             # Configuración del servidor MCP
+└── src/                    # Código fuente del proyecto
+    ├── main.c              # Punto de entrada principal del servidor MCP
+    ├── cypher/             # Motor de base de datos de grafos y parsing de Cypher
+    │   ├── cypher.c
+    │   └── cypher.h
+    ├── semantic/           # Análisis semántico de código, AST y algoritmos de rotación/grafos
+    │   ├── ast_profile.c
+    │   ├── ast_profile.h
+    │   ├── rotsq.c
+    │   ├── rotsq.h
+    │   ├── semantic.c
+    │   └── semantic.h
+    ├── ui/                 # Servidor web embebido, assets estáticos y motor de layout 3D
+    │   ├── config.c / .h
+    │   ├── embedded_assets.h
+    │   ├── embedded_stub.c
+    │   ├── http_server.c / .h
+    │   ├── httpd.c / .h
+    │   ├── layout3d.c / .h
+    │   └── web/            # (Inyectado/Compilado en embedded_assets) Interfaz web 3D
+    └── foundation/         # Librería base: memoria, cadenas, criptografía y utilidades
+        ├── arena.c / .h    # Asignador de memoria tipo Arena
+        ├── compat.c        # Capa de compatibilidad de sistema operativo
+        ├── compat_fs.h     # Capa de compatibilidad de sistema de archivos
+        ├── log.c / .h      # Sistema de logging estructurado de alta velocidad
+        ├── recursion_whitelist.h # Control de recursión permitida en análisis estático
+        ├── sha256.c        # Implementación nativa de hashing SHA256
+        ├── str_intern.c    # Tabla global de string interning
+        ├── system_info.c   # Recolección de métricas de hardware y sistema
+        ├── vmem.h          # Abstracción de memoria virtual
+        └── yaml.h          # Parser ligero de archivos de configuración YAML
+```
+
+---
+
+## 🚀 Instalación y Ejecución Local
+
+Dispones de múltiples vías para compilar y arrancar `codebase-memory-mcp` dependiendo de tu entorno de desarrollo.
+
+### Opción 1: Usando Nix (Recomendado)
+
+Si tienes Nix instalado con soporte para *Flakes*, puedes levantar un entorno de desarrollo reproducible con todas las herramientas preconfiguradas:
+
+```bash
+# Entrar al shell de desarrollo (tendrás gcc, make, clang-tidy, biome, etc.)
+nix develop
+
+# Compilar el proyecto con Makefile.cbm
+make -f Makefile.cbm
+```
+
+### Opción 2: Compilación Nativa (Linux / macOS)
+
+Asegúrate de tener instalado un compilador compatible con C11 (`gcc` o `clang`) y `make`.
+
+```bash
+# Compilar el binario ejecutable
+make -f Makefile.cbm All
+
+# Ejecutar el servidor MCP en modo interactivo
+./codebase-memory-mcp --server
+```
+
+### Opción 3: Ejecución mediante Docker
+
+Puedes construir y ejecutar el contenedor que compila la aplicación y expone tanto el puerto del servidor MCP como el servidor de visualización web de Nginx:
+
+```bash
+# Construir la imagen Docker
+docker build -t codebase-memory-mcp .
+
+# Levantar el contenedor
+docker run -d -p 80:80 -p 8080:8080 --name codebase-memory-mcp codebase-memory-mcp
+```
+
+---
+
+## ⚙️ Gobernanza del Proyecto
+
+Este repositorio sigue rigurosos estándares de calidad automáticos gestionados por el equipo de ingeniería de Megasoft:
+
+*   **Validaciones Locales (Lefthook):** Cada *commit* local es analizado por `lefthook` ejecutando formateo de código (`clang-format` y `biome`) para asegurar que no se suba código mal estructurado.
+*   **Verificación de Recursión:** Un script de análisis específico (`check-nolint-whitelist.sh`) valida que el uso de recursión en C esté estrictamente limitado a las funciones declaradas en `src/foundation/recursion_whitelist.h` con el fin de evitar desbordamientos de pila (*stack overflow*).
+*   **Filtro Antierrores (no-mistakes):** El proxy de Git integrado mediante `.no-mistakes.yaml` previene el empuje accidental de ramas rotas, credenciales expuestas en archivos `.env` locales o código que no pase las pruebas unitarias básicas.
 
 ---
 *Megacore - Automatizando y estandarizando la calidad del software en Megasoft.*
