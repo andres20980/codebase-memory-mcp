@@ -66,3 +66,8 @@ graph-ui/.npm-cache-local/
 # Python bytecode from tests/windows/ harness
 __pycache__/
 *.pyc
+
+.env
+*.log
+*.sqlite
+status.cache
