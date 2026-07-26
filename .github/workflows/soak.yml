@@ -67,7 +67,7 @@ jobs:
     # (A workflow_dispatch run with duration > ~250 min should bump this.)
     timeout-minutes: 320
     steps:
-      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Install deps (Linux)
         if: startsWith(matrix.os, 'ubuntu')
@@ -97,7 +97,7 @@ jobs:
     runs-on: windows-latest
     timeout-minutes: 320
     steps:
-      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: msys2/setup-msys2@66cd2cce69caa17b53920067426061ca1de3a884 # v2
         with:
           msystem: CLANG64
